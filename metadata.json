@@ -1,0 +1,6 @@
+{
+  "name": "OSINT Web & IP Recon Inspector",
+  "description": "Comprehensive OSINT reconnaissance tool for domains, URLs, and IPs providing ASN, AS Owner, DNS records, HTTP responses, favicon hashing, SSL certificate analysis, and tech stack detection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
