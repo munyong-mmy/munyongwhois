@@ -102,6 +102,7 @@ export interface SslCertInfo {
   protocol?: string;
   cipher?: string;
   error?: string;
+  validationError?: string;
 }
 
 export interface PortProbeResult {
@@ -110,6 +111,7 @@ export interface PortProbeResult {
   open: boolean;
   latencyMs?: number;
   banner?: string;
+  method?: 'tcp-connect';
 }
 
 export interface TechStackItem {
@@ -129,6 +131,28 @@ export interface AiAnalysisResult {
   infrastructureInsight: string;
 }
 
+export interface RdapInfo {
+  query: string;
+  type: 'domain' | 'ip';
+  handle?: string;
+  name?: string;
+  status: string[];
+  registrar?: string;
+  registrant?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  expiresAt?: string;
+  nameservers: string[];
+  network?: {
+    startAddress?: string;
+    endAddress?: string;
+    ipVersion?: string;
+    country?: string;
+  };
+  sourceUrl?: string;
+  error?: string;
+}
+
 export interface ReconReport {
   target: {
     input: string;
@@ -141,6 +165,7 @@ export interface ReconReport {
   };
   geoAsn: AsnGeoInfo;
   dns: DnsRecordResult;
+  rdap?: RdapInfo;
   http: HttpResponseInfo;
   favicon?: FaviconInfo;
   ssl?: SslCertInfo;

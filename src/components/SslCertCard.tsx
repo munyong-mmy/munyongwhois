@@ -72,7 +72,7 @@ export const SslCertCard: React.FC<SslCertCardProps> = ({ ssl, domain }) => {
                   : 'border-[#DC2626] bg-[#DC2626] text-[#E4E3E0]'
               }`}
             >
-              {ssl.valid ? '유효한 TLS 인증서' : '인증서 만료 / 비정상'}
+              {ssl.valid ? '기간·호스트명 유효' : '인증서 검증 필요'}
             </span>
           </div>
           <p className="text-xs text-[#141414]/70 font-mono mt-0.5">
@@ -92,6 +92,12 @@ export const SslCertCard: React.FC<SslCertCardProps> = ({ ssl, domain }) => {
           </a>
         )}
       </div>
+
+      {ssl.validationError && (
+        <div className="mb-3 border border-[#DC2626] bg-white p-2 text-[11px] font-mono text-[#DC2626]">
+          호스트명 검증 실패: {ssl.validationError}
+        </div>
+      )}
 
       {/* Expiry Banner */}
       <div className="bg-white border border-[#141414] p-3 mb-3 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
