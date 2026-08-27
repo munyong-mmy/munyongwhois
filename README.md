@@ -21,6 +21,10 @@ npm run dev
 - `npm run build` — 프로덕션 빌드
 - `npm start` — 빌드된 서버 실행
 
+## Render 배포
+
+저장소 루트의 `render.yaml`을 Blueprint로 가져오면 무료 Node Web Service가 생성됩니다. 상태 확인 경로는 `/api/health`이며, Gemini 키가 없어도 규칙 기반 분석으로 동작합니다. AI 분석을 사용하려면 Render 환경 변수에 `GEMINI_API_KEY`를 Secret으로 추가하세요.
+
 ## 주의
 
 포트 연결 검사와 외부 등록 정보 조회를 수행하므로 본인이 소유하거나 조회 권한이 있는 대상에만 사용하세요.
