@@ -69,6 +69,7 @@ export function generateMarkdownReport(report: any): string {
   const h = report.http;
   const s = report.ssl;
   const f = report.favicon;
+  const r = report.rdap;
 
   const resolvedOwner = formatAsnOwner(g?.asn, g?.asOwner);
   const resolvedIsp = g?.asn && isLgUplusAsn(g.asn) ? 'LGuplus' : g?.isp || 'N/A';
@@ -87,6 +88,18 @@ export function generateMarkdownReport(report: any): string {
 - **Organization**: ${resolvedOrg}
 - **Location**: ${g.country || 'Unknown'} (${g.city || 'Unknown'}) [${g.latitude || 0}, ${g.longitude || 0}]
 - **Reverse DNS (PTR)**: ${g.reverseDns || 'None'}
+
+---
+
+## 🪪 WHOIS / RDAP Registration
+- **Query Type**: ${r?.type || 'N/A'}
+- **Handle**: ${r?.handle || 'N/A'}
+- **Registrar**: ${r?.registrar || 'N/A'}
+- **Registrant**: ${r?.registrant || 'Private or unavailable'}
+- **Registered**: ${r?.createdAt || 'N/A'}
+- **Updated**: ${r?.updatedAt || 'N/A'}
+- **Expires**: ${r?.expiresAt || 'N/A'}
+- **Nameservers**: ${(r?.nameservers || []).join(', ') || 'N/A'}
 
 ---
 
@@ -122,9 +135,18 @@ ${(h.securityHeaders || []).map((sh: any) => `- [${sh.present ? 'x' : ' '}] **${
 ## 🔌 Open Ports
 ${(report.ports || []).filter((p: any) => p.open).map((p: any) => `- Port **${p.port}** (${p.service}): OPEN (${p.latencyMs}ms)`).join('\n') || '- No probed ports open'}
 
+> Port results are TCP connection observations. CDNs, proxies, and honeypots can accept connections on behalf of an origin and may create false positives.
+
 ---
 
 ## 🛠️ Detected Tech Stack
 ${(report.techStack || []).map((tech: any) => `- **${tech.name}** (${tech.category}) - *${tech.evidence}*`).join('\n') || '- None detected'}
+
+---
+
+## Methodology Notes
+- GeoIP is an approximate registration/location signal, not a physical server location.
+- The security-header score is a configuration heuristic, not an overall vulnerability or threat score.
+- HTTP response bodies and favicons are size-limited during collection.
 `;
 }

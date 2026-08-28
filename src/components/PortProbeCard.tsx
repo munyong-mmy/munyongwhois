@@ -1,5 +1,5 @@
 import React from 'react';
-import { Network, CheckCircle2, XCircle, Clock } from 'lucide-react';
+import { Clock, Info } from 'lucide-react';
 import { PortProbeResult } from '../types';
 
 interface PortProbeCardProps {
@@ -23,13 +23,18 @@ export const PortProbeCard: React.FC<PortProbeCardProps> = ({ ports, ip }) => {
             </span>
           </div>
           <p className="text-xs text-[#141414]/70 font-mono mt-0.5">
-            HTTP(S), SSH, DNS, Database, Cache 및 관리 서비스 포트 TCP 핸드셰이크 실시간 검증
+            기본 검사는 웹 포트의 TCP 연결 가능성만 확인합니다. 실제 서비스나 방화벽 정책을 확정하지 않습니다.
           </p>
         </div>
 
         <div className="text-xs font-mono text-[#141414]/70 font-semibold">
           검사된 IP: <span className="text-[#141414] font-bold">{ip}</span>
         </div>
+      </div>
+
+      <div className="mb-3 flex items-start gap-1.5 border border-[#CA8A04] bg-white px-2.5 py-2 text-[10px] font-mono text-[#141414]/75">
+        <Info className="w-3.5 h-3.5 text-[#CA8A04] shrink-0" />
+        CDN·프록시·허니팟은 연결을 대신 수락할 수 있으므로 OPEN은 관측값이며 오리진 서버의 실제 포트 개방을 의미하지 않을 수 있습니다.
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">

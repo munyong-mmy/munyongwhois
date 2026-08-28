@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: munyongwhois
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOW_PRIVATE_TARGETS
+        value: "false"
+      - key: ENABLE_EXTENDED_PORT_SCAN
+        value: "false"

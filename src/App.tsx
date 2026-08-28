@@ -29,6 +29,7 @@ import { PortProbeCard } from './components/PortProbeCard';
 import { TechStackCard } from './components/TechStackCard';
 import { AiAnalystCard } from './components/AiAnalystCard';
 import { ExternalToolsCard } from './components/ExternalToolsCard';
+import { RdapCard } from './components/RdapCard';
 
 const STORAGE_KEY = 'osint_recon_history_v1';
 
@@ -37,7 +38,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [searchHistory, setSearchHistory] = useState<string[]>([]);
-  const [activeTab, setActiveTab] = useState<'all' | 'asn' | 'http' | 'favicon' | 'ssl' | 'dns' | 'ports' | 'ai'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'asn' | 'rdap' | 'http' | 'favicon' | 'ssl' | 'dns' | 'ports' | 'ai'>('all');
   const [loadingAi, setLoadingAi] = useState(false);
 
   // Load history
@@ -126,13 +127,6 @@ export default function App() {
     }
   };
 
-  // On initial mount, let's auto run a friendly sample like cloudflare.com if no report
-  useEffect(() => {
-    if (!report && !loading) {
-      handleRunRecon('cloudflare.com');
-    }
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#E4E3E0] text-[#141414] flex flex-col font-sans selection:bg-[#141414] selection:text-[#E4E3E0]">
       {/* Top Navigation */}
@@ -152,6 +146,12 @@ export default function App() {
           searchHistory={searchHistory}
           onClearHistory={handleClearHistory}
         />
+
+        {!report && !loading && (
+          <div className="border border-[#141414]/40 bg-white/50 px-3 py-2 text-[11px] font-mono text-[#141414]/70">
+            본인이 소유하거나 명시적으로 조회 권한을 받은 공개 자산만 검사하세요. 내부망과 예약 주소는 기본적으로 차단됩니다.
+          </div>
+        )}
 
         {/* Error Alert */}
         {errorMsg && (
@@ -207,6 +207,14 @@ export default function App() {
               >
                 <Radio className="w-3.5 h-3.5" />
                 <span>ASN & 라우팅</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('rdap')}
+                className={`px-3 py-1.5 uppercase transition-all flex items-center gap-1 shrink-0 ${activeTab === 'rdap' ? 'bg-[#141414] text-[#E4E3E0]' : 'border border-[#141414]/40 bg-white/40 hover:bg-white text-[#141414]'}`}
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>WHOIS / RDAP</span>
               </button>
 
               <button
@@ -286,6 +294,8 @@ export default function App() {
             {(activeTab === 'all' || activeTab === 'asn') && (
               <AsnGeoCard geoAsn={report.geoAsn} ip={report.target.ip} />
             )}
+
+            {(activeTab === 'all' || activeTab === 'rdap') && <RdapCard rdap={report.rdap} />}
 
             {(activeTab === 'all' || activeTab === 'http') && (
               <HttpResponseCard http={report.http} />

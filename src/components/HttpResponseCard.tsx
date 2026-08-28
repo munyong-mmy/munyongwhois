@@ -52,7 +52,7 @@ export const HttpResponseCard: React.FC<HttpResponseCardProps> = ({ http }) => {
             </span>
           </div>
           <p className="text-xs text-[#141414]/70 font-mono mt-0.5">
-            응답 지연시간(RTT) • 주요 보안 헤더 준수 평가 • HTML 메타 태그 핑거프린트
+            응답 지연시간 • 주요 보안 헤더 구성 휴리스틱 • HTML 메타 태그 핑거프린트
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export const HttpResponseCard: React.FC<HttpResponseCardProps> = ({ http }) => {
 
           <div className="px-2 py-0.5 border border-[#141414] bg-white text-[11px] font-bold font-mono text-[#141414] flex items-center gap-1">
             <ShieldCheck className="w-3 h-3 text-[#16A34A]" />
-            <span>보안 헤더 점수: {http.securityScore}/100</span>
+            <span>헤더 구성 점수: {http.securityScore}/100</span>
           </div>
         </div>
       </div>
@@ -123,6 +123,7 @@ export const HttpResponseCard: React.FC<HttpResponseCardProps> = ({ http }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
           {(http.securityHeaders || []).map((sh) => {
             const isGood = sh.score === 'good';
+            const isWarning = sh.score === 'warning';
             return (
               <div
                 key={sh.header}
@@ -133,6 +134,10 @@ export const HttpResponseCard: React.FC<HttpResponseCardProps> = ({ http }) => {
                   {isGood ? (
                     <span className="flex items-center gap-0.5 text-[10px] font-bold font-mono text-[#16A34A] border border-[#16A34A] px-1 py-0.2 uppercase">
                       적용됨 (PASS)
+                    </span>
+                  ) : isWarning ? (
+                    <span className="flex items-center gap-0.5 text-[10px] font-bold font-mono text-[#CA8A04] border border-[#CA8A04] px-1 py-0.2 uppercase">
+                      설정 검토 (CHECK)
                     </span>
                   ) : (
                     <span className="flex items-center gap-0.5 text-[10px] font-bold font-mono text-[#DC2626] border border-[#DC2626] px-1 py-0.2 uppercase">
